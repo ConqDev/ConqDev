@@ -1,0 +1,438 @@
+@import "tailwindcss";
+
+:root {
+  --g-hero: #eef3f8;
+  --g-strip: #f4f7fb;
+  --g-hull: #e9eff6;
+  --g-numbers: #080d14;
+  --g-atrium: #f4f7fb;
+  --g-salon: #070b11;
+  --g-trials: #06090e;
+
+  --ink: #0b121c;
+  --ink-muted: #475569;
+  --light: #f8fafc;
+  --light-muted: #cbd5e1;
+  --accent: #0284c7;
+  --nav: 64px;
+}
+
+@layer base {
+  html {
+    background-color: var(--g-hero);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--g-hero);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: rgba(2, 132, 199, 0.2);
+    color: var(--ink);
+  }
+}
+
+.font-serif-display {
+  font-family: 'Outfit', 'Plus Jakarta Sans', -apple-system, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-sans-body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono-spec {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.cap {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+/* Fixed Navigation with ink switching & crisp backdrop */
+.etale-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav);
+  z-index: 40;
+  transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.etale-nav.tone-ink {
+  color: var(--ink);
+  background: linear-gradient(
+    to bottom,
+    rgba(248, 250, 252, 0.94) 0%,
+    rgba(248, 250, 252, 0.72) 70%,
+    rgba(248, 250, 252, 0) 100%
+  );
+}
+
+.etale-nav.tone-light {
+  color: var(--light);
+  background: linear-gradient(
+    to bottom,
+    rgba(7, 11, 17, 0.92) 0%,
+    rgba(7, 11, 17, 0.65) 70%,
+    rgba(7, 11, 17, 0) 100%
+  );
+}
+
+/* Sheet System & Dimming Veil */
+.sheet-stage {
+  position: relative;
+}
+
+.sheet {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.sheet-track {
+  position: relative;
+  width: 100%;
+}
+
+.sheet-track .stick {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+@media (max-width: 767px) {
+  .sheet {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+    transform: none;
+  }
+
+  .sheet-track .stick {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+    transform: none;
+  }
+}
+
+.etale-veil {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-color: #03060a;
+  will-change: opacity;
+  transform: translateZ(0);
+}
+
+/* Section 1 — Hero Light Nordic Sculptural Stage */
+.hero-wordmark {
+  font-size: clamp(3.15rem, 5.6vw, 5.15rem);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  clip-path: inset(100% 0 -0.2em 0);
+  will-change: clip-path, transform;
+  user-select: none;
+}
+
+.hero-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(240px, 46svh, 460px);
+  overflow: hidden;
+  box-shadow: 0 28px 70px rgba(11, 18, 28, 0.14);
+  will-change: transform;
+}
+
+.hero-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+}
+
+.hero-row.top-row {
+  top: 0;
+  height: 67%;
+}
+
+.hero-row.glass-row {
+  top: 67%;
+  height: 33%;
+  filter: url(#ripple);
+}
+
+.hero-glass-slices {
+  position: absolute;
+  inset: 0;
+  will-change: transform, filter;
+  transform: translateZ(0);
+}
+
+.hero-slice {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform;
+}
+
+/* Section 2 — Reflection 72 horizontal bands */
+.reflect {
+  position: relative;
+  min-height: 130svh;
+  background-color: var(--g-strip);
+}
+
+.reflect .strip {
+  position: sticky;
+  top: 7svh;
+  min-height: 86svh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+@media (max-width: 767px) {
+  .reflect {
+    min-height: auto;
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .reflect .strip {
+    position: relative;
+    top: 0;
+    min-height: auto;
+    transform: none;
+  }
+}
+
+.strip-bands {
+  position: relative;
+  width: min(82vw, 370px);
+  height: min(56svh, 460px);
+  overflow: hidden;
+  box-shadow: 0 28px 64px rgba(10, 16, 26, 0.22);
+}
+
+.strip-bands b {
+  display: block;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background-repeat: no-repeat;
+  will-change: transform;
+}
+
+/* Section 3 — Architecture 72 vertical slices & 61% WL split */
+.hull .track {
+  height: 135svh;
+  position: relative;
+}
+
+@media (max-width: 767px) {
+  .hull .track {
+    height: auto;
+  }
+}
+
+.hull-stage {
+  position: relative;
+  width: min(92vw, 960px);
+  aspect-ratio: 16 / 9;
+  max-height: 45svh;
+}
+
+.hull-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+}
+
+.hull-row.top-row {
+  top: 0;
+  height: 61%;
+}
+
+.hull-row.water-row {
+  top: 61%;
+  height: 39%;
+  filter: url(#ripple);
+}
+
+.hull-slice {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background-repeat: no-repeat;
+  will-change: transform;
+}
+
+/* Section 4 — Work horizontal pan */
+.numbers .track {
+  height: 215svh;
+  position: relative;
+}
+
+@media (max-width: 767px) {
+  .numbers .track {
+    height: auto;
+  }
+}
+
+.numbers-rail {
+  display: flex;
+  align-items: center;
+  will-change: transform;
+}
+
+/* Section 5 — Studio light sweep */
+.atrium .sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    rgba(255, 255, 255, 0) calc(var(--sx, 46%) - 20%),
+    rgba(255, 255, 255, 0.24) calc(var(--sx, 46%) - 4%),
+    rgba(255, 255, 255, 0.42) var(--sx, 46%),
+    rgba(2, 132, 199, 0.08) calc(var(--sx, 46%) + 10%),
+    rgba(255, 255, 255, 0) calc(var(--sx, 46%) + 26%)
+  );
+}
+
+/* Section 6 — Hanging .cord elements */
+.salon .track {
+  height: 145svh;
+  position: relative;
+}
+
+@media (max-width: 767px) {
+  .salon .track {
+    height: auto;
+  }
+}
+
+.cord {
+  position: relative;
+  padding-top: calc(var(--cord-drop, 84px) * (0.35 + 0.65 * var(--k, 0)));
+  transition: padding-top 0.08s linear;
+}
+
+.cord::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: calc(var(--cord-drop, 84px) * (0.35 + 0.65 * var(--k, 0)));
+  background: linear-gradient(
+    to bottom,
+    rgba(125, 211, 252, 0.65),
+    rgba(248, 250, 252, 0.25)
+  );
+  transform: translateX(-50%);
+}
+
+@media (max-width: 767px) {
+  .cord {
+    padding-top: 20px;
+  }
+
+  .cord::before {
+    height: 20px;
+  }
+}
+
+.salon-glass-card {
+  background: rgba(8, 13, 20, 0.68);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(248, 250, 252, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 24px 56px rgba(3, 6, 10, 0.42);
+  opacity: clamp(0.9, calc(0.9 + (var(--k, 0) - var(--delay-k, 0)) * 0.25), 1);
+  transform: translate3d(
+    0,
+    calc((1 - clamp(0, calc((var(--k, 0) - var(--delay-k, 0)) * 1.6), 1)) * 14px),
+    0
+  );
+  will-change: transform, opacity;
+}
+
+/* Section 8 — Feathered foreground framing */
+.rocks-mask {
+  mask-image: radial-gradient(
+    ellipse 60% 50% at 50% 45%,
+    rgba(0, 0, 0, 0.04) 24%,
+    rgba(0, 0, 0, 0.55) 64%,
+    rgba(0, 0, 0, 1) 90%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 60% 50% at 50% 45%,
+    rgba(0, 0, 0, 0.04) 24%,
+    rgba(0, 0, 0, 0.55) 64%,
+    rgba(0, 0, 0, 1) 90%
+  );
+}
+
+.rv {
+  opacity: 0.2;
+  transform: translateY(14px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rv.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-wordmark {
+    clip-path: inset(0% 0 -0.2em 0) !important;
+  }
+
+  .salon-glass-card {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-stage,
+  .hero-glass-slices {
+    filter: none !important;
+    transform: none !important;
+  }
+}
