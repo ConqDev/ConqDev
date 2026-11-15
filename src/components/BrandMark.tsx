@@ -1,3 +1,5 @@
+import conqdevLogo from '../../assets/conqdev_logo.png';
+
 interface BrandMarkProps {
   tone: 'ink' | 'light';
   className?: string;
@@ -16,7 +18,7 @@ export function BrandMark({
       aria-hidden={decorative ? true : undefined}
     >
       <img
-        src="assets\conqdev_logo.png"
+        src={conqdevLogo}
         alt={decorative ? '' : 'ConqDev logo'}
         referrerPolicy="no-referrer"
         className="pointer-events-none select-none max-w-none"
