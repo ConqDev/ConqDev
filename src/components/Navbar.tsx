@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { BrandMark } from './BrandMark';
 
 interface NavbarProps {
   tone: 'ink' | 'light';
@@ -33,10 +34,11 @@ export function Navbar({ tone, onNavigate, onOpenInquiry }: NavbarProps) {
         <button
           type="button"
           onClick={() => handleLinkClick('hero')}
-          className="font-serif-display font-semibold text-lg tracking-tight whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-1 focus-visible:outline-current"
+          className="inline-flex items-center gap-2.5 font-serif-display font-semibold text-lg leading-none tracking-tight whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-1 focus-visible:outline-current"
           aria-label="ConqDev Home"
         >
-          ConqDev
+          <BrandMark tone={tone} decorative className="h-6 translate-y-[0.5px]" />
+          <span className="leading-none">ConqDev</span>
         </button>
 
         {/* Zone 2: Concise Navigation Links */}

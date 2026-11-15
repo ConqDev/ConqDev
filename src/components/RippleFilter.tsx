@@ -85,6 +85,32 @@ export function RippleFilter() {
             yChannelSelector="G"
           />
         </filter>
+        <filter
+          id="conq-mark-ink"
+          colorInterpolationFilters="sRGB"
+          x="0%"
+          y="0%"
+          width="100%"
+          height="100%"
+        >
+          <feColorMatrix
+            type="matrix"
+            values="0 0 0 0 0.043  0 0 0 0 0.071  0 0 0 0 0.110  1 0 0 0 0"
+          />
+        </filter>
+        <filter
+          id="conq-mark-light"
+          colorInterpolationFilters="sRGB"
+          x="0%"
+          y="0%"
+          width="100%"
+          height="100%"
+        >
+          <feColorMatrix
+            type="matrix"
+            values="0 0 0 0 0.973  0 0 0 0 0.980  0 0 0 0 0.988  1 0 0 0 0"
+          />
+        </filter>
       </defs>
     </svg>
   );

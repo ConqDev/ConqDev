@@ -174,12 +174,6 @@ export function SeaTrialsSection({
             </button>
           </div>
         </div>
-
-        {/* Quiet Footer */}
-        <footer className="mt-8 flex flex-col gap-3 border-t border-white/15 pt-5 font-mono-spec text-[10px] tracking-[0.18em] text-white/65 sm:flex-row sm:items-center sm:justify-between">
-          <span>CONQDEV · INDEPENDENT SOFTWARE ENGINEERING DUO</span>
-          <span>ENGINEERING IDEAS INTO REALITY · © 2026 CONQDEV</span>
-        </footer>
       </div>
     </section>
   );

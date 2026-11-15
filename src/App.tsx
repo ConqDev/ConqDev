@@ -15,6 +15,7 @@ import { SeaTrialsSection } from './components/SeaTrialsSection';
 import { SeaTrialDrawer } from './components/SeaTrialDrawer';
 import { CaseStudyDrawer } from './components/CaseStudyDrawer';
 import type { CaseStudyPlate } from './components/CaseStudyDrawer';
+import { SiteFooter } from './components/SiteFooter';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,6 +24,7 @@ export default function App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [inquiryTopic, setInquiryTopic] = useState<string | null>(null);
   const [selectedProject, setSelectedProject] = useState<CaseStudyPlate | null>(null);
+  const [footerModalOpen, setFooterModalOpen] = useState(false);
 
   const lenisRef = useRef<Lenis | null>(null);
   const veilRef = useRef<HTMLDivElement | null>(null);
@@ -118,16 +120,16 @@ export default function App() {
     };
   }, []);
 
-  // Pause Lenis scroll whenever either drawer is open
+  // Pause Lenis scroll whenever any drawer is open
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
-    if (drawerOpen || selectedProject) {
+    if (drawerOpen || selectedProject || footerModalOpen) {
       lenis.stop();
     } else {
       lenis.start();
     }
-  }, [drawerOpen, selectedProject]);
+  }, [drawerOpen, selectedProject, footerModalOpen]);
 
   // IntersectionObserver for .rv reveal blocks (translateY 20px -> 0, opacity 0 -> 1)
   useEffect(() => {
@@ -246,6 +248,16 @@ export default function App() {
           onNavigateTop={() => handleNavigate('hero')}
         />
       </main>
+
+      {/* Site Footer */}
+      <SiteFooter
+        onNavigate={handleNavigate}
+        onOpenInquiry={() => {
+          setInquiryTopic(null);
+          setDrawerOpen(true);
+        }}
+        onModalOpenChange={setFooterModalOpen}
+      />
 
       {/* Case Study Architecture Inspector Drawer */}
       <CaseStudyDrawer
