@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowUp, ArrowUpRight, Mail, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
-import { GITHUB_LINKS } from '../data/conqdevData';
 
-export type FooterDocTopic = 'docs' | 'privacy' | 'terms';
+export type FooterDocTopic = 'privacy' | 'terms';
 
 interface SiteFooterProps {
   onNavigate: (sectionId: string) => void;
@@ -11,113 +10,49 @@ interface SiteFooterProps {
   onModalOpenChange?: (isOpen: boolean) => void;
 }
 
+const CONTACT_EMAIL = 'conqdev1@gmail.com';
+const INSTAGRAM_URL = (import.meta.env.VITE_INSTAGRAM_URL as string | undefined)?.trim() || '';
+
 const QUICK_LINKS = [
   { label: 'Home', sectionId: 'hero' },
-  { label: 'Craft', sectionId: 'reflection' },
-  { label: 'Architecture', sectionId: 'architecture' },
+  { label: 'About', sectionId: 'about' },
+  { label: 'Stack', sectionId: 'architecture' },
+  { label: 'Our Work', sectionId: 'work' },
   { label: 'Process', sectionId: 'studio' },
-  { label: 'What We Do', sectionId: 'capabilities' },
-  { label: 'Contact', sectionId: 'contact' },
+  { label: 'Services', sectionId: 'capabilities' },
+  { label: 'Solutions & FAQ', sectionId: 'contact' },
 ];
 
-const PROJECT_LINKS = [
-  { label: 'All Technical Builds', sectionId: 'work' },
-  { label: 'Operations & Workflow Platform', sectionId: 'work' },
-  { label: 'Containerized API & Delivery', sectionId: 'work' },
-  { label: 'Intelligent Intake Assistant', sectionId: 'work' },
+const SERVICE_LINKS = [
+  { label: 'AI Growth & Acquisition', sectionId: 'capabilities' },
+  { label: 'Digital Product Development', sectionId: 'capabilities' },
+  { label: 'Enterprise Software Solutions', sectionId: 'capabilities' },
+  { label: 'Industries We Serve', sectionId: 'contact' },
 ];
 
 const INFO_CONTENT: Record<
   FooterDocTopic,
   { kicker: string; title: string; paragraphs: string[] }
 > = {
-  docs: {
-    kicker: 'CONQDEV · DOCUMENTATION',
-    title: 'Engineering Documentation & Handover',
-    paragraphs: [
-      'Every project delivered by ConqDev includes clear technical documentation structured for long-term maintainability by internal teams and future contributors.',
-      'Standard deliverables cover repository setup and environment configuration, system architecture overviews, relational database schemas, API endpoint references, and repeatable deployment runbooks.',
-      'Public repositories, architectural notes, and community discussions are maintained under our GitHub organization.',
-    ],
-  },
   privacy: {
     kicker: 'CONQDEV · PRIVACY POLICY',
     title: 'Privacy & Data Handling',
     paragraphs: [
-      'This portfolio website is a showcase of ConqDev engineering capabilities and technical work. We do not run behavioral advertising trackers or sell visitor data.',
-      'Information entered into the project inquiry brief (such as your name, email address, and project requirements) is used solely to review and respond to your software engineering inquiry.',
-      'If you have questions regarding project confidentiality or data handling prior to starting a conversation, please note them in your brief.',
+      'When you submit the inquiry form or email conqdev1@gmail.com, you may share your name, business email, company name, service interest, optional budget estimate, and project description.',
+      'Project inquiry submissions are processed securely through Formspree (formspree.io) and delivered to ConqDev solely to review and respond to your inquiry.',
+      'This website does not run behavioral advertising trackers or sell visitor information. External links are subject to those platforms’ own privacy policies. Consult qualified legal counsel for jurisdiction-specific compliance review.',
     ],
   },
   terms: {
-    kicker: 'CONQDEV · TERMS OF USE',
-    title: 'Terms of Use',
+    kicker: 'CONQDEV · TERMS & CONDITIONS',
+    title: 'Terms & Conditions',
     paragraphs: [
-      'All content, brand marks, visual assets, and project descriptions presented on this website belong to ConqDev and are provided for informational purposes.',
-      'Project engagements, deliverables, source code ownership, and support scopes are governed by mutually agreed project statements prior to development.',
-      'External links to GitHub, LinkedIn, and Instagram are provided for reference and are subject to those platforms’ respective terms and policies.',
+      'Content, branding, and descriptions presented on this website are provided for informational purposes regarding ConqDev’s AI business growth and software engineering services.',
+      'Pricing is flexible and project-based, evaluated per project on requirements, complexity, and scope. Final deliverables, ownership, timelines, and support are governed by a separate written agreement.',
+      'Links to external platforms are provided for convenience and remain subject to their respective terms. These terms should be reviewed by qualified legal counsel before formal commercial reliance.',
     ],
   },
 };
-
-function GitHubIcon() {
-  return (
-    <svg
-      width="17"
-      height="17"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-      <path d="M9 18c-4.51 2-5-2-7-2" />
-    </svg>
-  );
-}
-
-function LinkedInIcon() {
-  return (
-    <svg
-      width="17"
-      height="17"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect width="4" height="12" x="2" y="9" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  );
-}
-
-function InstagramIcon() {
-  return (
-    <svg
-      width="17"
-      height="17"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
-  );
-}
 
 export function SiteFooter({
   onNavigate,
@@ -148,14 +83,13 @@ export function SiteFooter({
         className="relative z-[15] border-t border-white/12 bg-[#05080d] text-[var(--light)]"
       >
         <div className="mx-auto max-w-[1320px] px-6 py-14 md:px-12 md:py-16">
-          {/* Primary Footer Grid */}
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
-            {/* Brand Identity & Social Links */}
+            {/* Brand Identity */}
             <div className="md:col-span-5 space-y-4">
               <button
                 type="button"
                 onClick={() => onNavigate('hero')}
-                className="inline-flex items-center gap-2.5 font-serif-display font-semibold text-xl leading-none tracking-tight text-white hover:opacity-85 transition-opacity cursor-pointer focus-visible:outline-1 focus-visible:outline-white"
+                className="inline-flex items-center gap-2.5 font-serif-display font-semibold text-xl leading-none tracking-tight text-white hover:opacity-85 transition-opacity cursor-pointer"
                 aria-label="ConqDev — Back to top"
               >
                 <BrandMark tone="light" decorative className="h-6" />
@@ -163,94 +97,38 @@ export function SiteFooter({
               </button>
 
               <p className="font-mono-spec text-[11px] uppercase tracking-[0.16em] text-[#7dd3fc]">
-                Engineering ideas into reality.
+                Build Smarter. Automate Faster. Grow Bigger.
               </p>
 
               <p className="max-w-sm font-sans-body text-sm leading-[1.68] text-slate-300">
-                An independent software engineering duo designing and building
-                custom software, modern web platforms, backend systems, cloud
-                infrastructure, and AI solutions.
+                AI-powered business growth and technology agency helping
+                businesses acquire customers, automate operations, and build
+                custom software.
               </p>
 
-              {/* Social Media & Direct Contact Icons */}
-              <div className="pt-2 flex items-center gap-3">
+              <div className="pt-2 flex flex-wrap items-center gap-4 text-sm">
                 <a
-                  href={GITHUB_LINKS.org}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="ConqDev on GitHub"
-                  title="GitHub"
-                  className="inline-flex h-10 w-10 items-center justify-center border border-white/15 bg-white/[0.03] text-white/75 hover:border-white/45 hover:bg-white/[0.08] hover:text-white transition-colors focus-visible:outline-1 focus-visible:outline-white"
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="inline-flex items-center gap-2 text-[#7dd3fc] hover:text-white transition-colors"
                 >
-                  <GitHubIcon />
+                  <Mail size={15} aria-hidden="true" />
+                  <span>{CONTACT_EMAIL}</span>
                 </a>
-
-                <a
-                  href="https://www.linkedin.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="ConqDev on LinkedIn"
-                  title="LinkedIn"
-                  className="inline-flex h-10 w-10 items-center justify-center border border-white/15 bg-white/[0.03] text-white/75 hover:border-white/45 hover:bg-white/[0.08] hover:text-white transition-colors focus-visible:outline-1 focus-visible:outline-white"
-                >
-                  <LinkedInIcon />
-                </a>
-
-                <a
-                  href="https://www.instagram.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="ConqDev on Instagram"
-                  title="Instagram"
-                  className="inline-flex h-10 w-10 items-center justify-center border border-white/15 bg-white/[0.03] text-white/75 hover:border-white/45 hover:bg-white/[0.08] hover:text-white transition-colors focus-visible:outline-1 focus-visible:outline-white"
-                >
-                  <InstagramIcon />
-                </a>
-
-                <button
-                  type="button"
-                  onClick={onOpenInquiry}
-                  aria-label="Contact ConqDev via email brief"
-                  title="Contact / Project Brief"
-                  className="inline-flex h-10 w-10 items-center justify-center border border-white/15 bg-white/[0.03] text-white/75 hover:border-white/45 hover:bg-white/[0.08] hover:text-white transition-colors cursor-pointer focus-visible:outline-1 focus-visible:outline-white"
-                >
-                  <Mail size={17} strokeWidth={1.75} aria-hidden="true" />
-                </button>
               </div>
             </div>
 
-            {/* Quick Navigation */}
+            {/* Navigation */}
             <div className="md:col-span-2 md:col-start-7">
               <h3 className="cap font-mono-spec text-[10px] font-medium text-white/50 mb-4">
                 Navigation
               </h3>
               <ul className="space-y-2.5 font-sans-body text-sm">
                 {QUICK_LINKS.map((item) => (
-                  <li key={item.sectionId}>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(item.sectionId)}
-                      className="text-left text-slate-300 hover:text-white transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-1 focus-visible:outline-white"
-                    >
-                      {item.label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Projects */}
-            <div className="md:col-span-3">
-              <h3 className="cap font-mono-spec text-[10px] font-medium text-white/50 mb-4">
-                Projects
-              </h3>
-              <ul className="space-y-2.5 font-sans-body text-sm">
-                {PROJECT_LINKS.map((item) => (
                   <li key={item.label}>
                     <button
                       type="button"
                       onClick={() => onNavigate(item.sectionId)}
-                      className="text-left text-slate-300 hover:text-white transition-colors cursor-pointer focus-visible:outline-1 focus-visible:outline-white"
+                      className="text-left text-slate-300 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
                     >
                       {item.label}
                     </button>
@@ -259,48 +137,50 @@ export function SiteFooter({
               </ul>
             </div>
 
-            {/* GitHub & Documentation */}
-            <div className="md:col-span-2">
+            {/* Services */}
+            <div className="md:col-span-3">
               <h3 className="cap font-mono-spec text-[10px] font-medium text-white/50 mb-4">
-                Resources
+                Services
               </h3>
               <ul className="space-y-2.5 font-sans-body text-sm">
-                <li>
-                  <a
-                    href={GITHUB_LINKS.org}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors whitespace-nowrap focus-visible:outline-1 focus-visible:outline-white"
-                  >
-                    <span>GitHub</span>
-                    <ArrowUpRight size={13} aria-hidden="true" className="opacity-65" />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={GITHUB_LINKS.repositories}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors whitespace-nowrap focus-visible:outline-1 focus-visible:outline-white"
-                  >
-                    <span>Repositories</span>
-                    <ArrowUpRight size={13} aria-hidden="true" className="opacity-65" />
-                  </a>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTopic('docs')}
-                    className="text-left text-slate-300 hover:text-white transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-1 focus-visible:outline-white"
-                  >
-                    Documentation
-                  </button>
-                </li>
+                {SERVICE_LINKS.map((item) => (
+                  <li key={item.label}>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(item.sectionId)}
+                      className="text-left text-slate-300 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      {item.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Connect */}
+            <div className="md:col-span-2">
+              <h3 className="cap font-mono-spec text-[10px] font-medium text-white/50 mb-4">
+                Connect
+              </h3>
+              <ul className="space-y-2.5 font-sans-body text-sm">
+                {INSTAGRAM_URL && (
+                  <li>
+                    <a
+                      href={INSTAGRAM_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors whitespace-nowrap"
+                    >
+                      <span>Instagram</span>
+                      <ArrowUpRight size={13} aria-hidden="true" className="opacity-65" />
+                    </a>
+                  </li>
+                )}
                 <li>
                   <button
                     type="button"
                     onClick={onOpenInquiry}
-                    className="text-left text-[#7dd3fc] hover:text-white transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-1 focus-visible:outline-white"
+                    className="text-left text-[#7dd3fc] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
                   >
                     Start a Project
                   </button>
@@ -309,7 +189,6 @@ export function SiteFooter({
             </div>
           </div>
 
-          {/* Bottom Copyright & Legal Row */}
           <div className="mt-12 flex flex-col gap-4 border-t border-white/12 pt-6 font-mono-spec text-[11px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
             <span>© {new Date().getFullYear()} ConqDev. All rights reserved.</span>
 
@@ -317,21 +196,21 @@ export function SiteFooter({
               <button
                 type="button"
                 onClick={() => setActiveTopic('privacy')}
-                className="hover:text-white transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-1 focus-visible:outline-white"
+                className="hover:text-white transition-colors cursor-pointer whitespace-nowrap"
               >
                 Privacy Policy
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTopic('terms')}
-                className="hover:text-white transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-1 focus-visible:outline-white"
+                className="hover:text-white transition-colors cursor-pointer whitespace-nowrap"
               >
-                Terms of Use
+                Terms &amp; Conditions
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('hero')}
-                className="inline-flex items-center gap-1.5 text-white/75 hover:text-white transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-1 focus-visible:outline-white"
+                className="inline-flex items-center gap-1.5 text-white/75 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
               >
                 <span>Top</span>
                 <ArrowUp size={13} aria-hidden="true" />
@@ -341,7 +220,6 @@ export function SiteFooter({
         </div>
       </footer>
 
-      {/* Lightweight Info Drawer for Documentation, Privacy, and Terms */}
       {activeInfo && (
         <div
           className="fixed inset-0 z-[60] flex justify-end"
@@ -383,25 +261,11 @@ export function SiteFooter({
                   <p key={p}>{p}</p>
                 ))}
               </div>
-
-              {activeTopic === 'docs' && (
-                <div className="mt-7 border-t border-white/15 pt-6 space-y-3">
-                  <a
-                    href={GITHUB_LINKS.repositories}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cap inline-flex items-center gap-2 font-mono-spec text-[11px] px-5 py-3 bg-[#f4f7fa] text-[#0b1118] hover:bg-white transition-colors"
-                  >
-                    <span>Browse GitHub Repositories</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                </div>
-              )}
             </div>
 
             <div className="mt-8 border-t border-white/12 pt-5 flex items-center justify-between">
               <span className="font-mono-spec text-[10px] tracking-[0.14em] text-white/50">
-                CONQDEV · ENGINEERING IDEAS INTO REALITY
+                CONQDEV · {CONTACT_EMAIL}
               </span>
               <button
                 type="button"

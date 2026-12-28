@@ -9,11 +9,12 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { id: 'reflection', label: 'Craft' },
+  { id: 'about', label: 'About' },
+  { id: 'capabilities', label: 'Services' },
   { id: 'architecture', label: 'Stack' },
-  { id: 'work', label: 'Work' },
+  { id: 'work', label: 'Our Work' },
   { id: 'studio', label: 'Process' },
-  { id: 'capabilities', label: 'What We Do' },
+  { id: 'contact', label: 'Solutions' },
 ];
 
 export function Navbar({ tone, onNavigate, onOpenInquiry }: NavbarProps) {
@@ -44,7 +45,7 @@ export function Navbar({ tone, onNavigate, onOpenInquiry }: NavbarProps) {
         {/* Zone 2: Concise Navigation Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7"
+          className="hidden md:flex items-center gap-6 lg:gap-7"
         >
           {NAV_LINKS.map((item) => (
             <button
@@ -65,7 +66,7 @@ export function Navbar({ tone, onNavigate, onOpenInquiry }: NavbarProps) {
             onClick={onOpenInquiry}
             className="cap font-mono-spec text-[11px] px-4 py-2 border border-current/35 hover:border-current transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-1 focus-visible:outline-current"
           >
-            Enquire
+            Let&apos;s Talk
           </button>
 
           <button
@@ -85,11 +86,18 @@ export function Navbar({ tone, onNavigate, onOpenInquiry }: NavbarProps) {
         <div
           className={`md:hidden px-6 py-5 border-b backdrop-blur-md ${
             tone === 'light'
-              ? 'bg-[#090f16]/90 border-white/15 text-[#f4f7fa]'
-              : 'bg-[#e8eef4]/92 border-slate-900/10 text-[#0f1720]'
+              ? 'bg-[#090f16]/92 border-white/15 text-[#f4f7fa]'
+              : 'bg-[#e8eef4]/94 border-slate-900/10 text-[#0f1720]'
           }`}
         >
           <div className="flex flex-col gap-3">
+            <button
+              type="button"
+              onClick={() => handleLinkClick('hero')}
+              className="cap text-left font-sans-body text-xs py-1.5 opacity-85 hover:opacity-100 cursor-pointer"
+            >
+              Home
+            </button>
             {NAV_LINKS.map((item) => (
               <button
                 key={item.id}
@@ -100,16 +108,6 @@ export function Navbar({ tone, onNavigate, onOpenInquiry }: NavbarProps) {
                 {item.label}
               </button>
             ))}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                handleLinkClick('contact');
-              }}
-              className="cap text-left font-sans-body text-xs py-1.5 opacity-85 hover:opacity-100 cursor-pointer"
-            >
-              Contact
-            </button>
           </div>
         </div>
       )}

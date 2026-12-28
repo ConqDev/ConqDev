@@ -18,7 +18,6 @@ export function RippleFilter() {
     let isVisible = false;
     const start = performance.now();
 
-    // Throttle SVG feTurbulence updates (~16fps) and only animate when #architecture is near viewport
     const tick = (now: number) => {
       if (!isVisible) return;
       if (now - lastTick >= 60) {

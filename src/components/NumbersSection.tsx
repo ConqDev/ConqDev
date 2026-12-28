@@ -17,60 +17,59 @@ const PLATES: CaseStudyPlate[] = [
   {
     id: '14',
     figure: '01',
-    unit: 'WEB & BACKEND',
-    title: 'Modular Operations & Workflow Platform.',
+    unit: 'AI GROWTH & ACQUISITION',
+    title: 'Customer Acquisition & Pipeline Systems.',
     caption:
-      'Built to replace fragmented spreadsheets and manual approvals with a unified web application featuring role-based access, structured relational data, and audit logging.',
-    specs: 'WEB APPLICATION · ROLE-BASED AUTH · REST APIS · RELATIONAL DB',
+      'Verified client case studies will be published as they are approved. This track outlines how ConqDev structures B2B lead generation, acquisition journeys, and automated sales pipelines.',
+    specs: 'B2B LEAD GEN · PIPELINE AUTOMATION · CRM INTEGRATION · AI WORKFLOWS',
     still: etaleMedia.projCanvas,
-    client: 'Operations Platform',
-    year: 'ConqDev Build',
-    role: 'End-to-End Architecture & Full-Stack Build',
+    client: 'Growth Capability',
+    year: 'Solution Scope',
+    role: 'AI Growth & Acquisition Architecture',
     architecture:
-      'Problem: Teams managing multi-step operational records across disconnected tools face data drift and permission gaps. Solution: Designed a modular full-stack web platform backed by a normalized relational database, strict server-side validation, and role-scoped API endpoints.',
+      'Challenge: Businesses relying on manual outreach and disconnected follow-ups miss qualified opportunities. Approach: Connect structured prospect discovery, conversion-focused landing experiences, CRM pipelines, and automated qualification workflows.',
     outcome:
-      'Key Features: Role-based user authentication, configurable approval workflows, searchable record tables, CSV/structured exports, and automated audit trail logging.',
-    stack: ['Web Frontend', 'REST API', 'PostgreSQL', 'Authentication', 'CI/CD'],
+      'Portfolio Note: Project screenshots, client details, and verified outcomes will be added here as approved engagements become available. No fabricated metrics or client names are shown.',
+    stack: ['CRM Integration', 'Sales Automation', 'AI Workflows', 'APIs', 'Analytics'],
   },
   {
     id: '0',
     figure: '02',
-    unit: 'CLOUD & DEVOPS',
-    title: 'Containerized API & Delivery Pipeline.',
+    unit: 'DIGITAL PRODUCTS',
+    title: 'Web, Mobile Apps & SaaS Platforms.',
     caption:
-      'Designed to eliminate manual server setup and environment drift through containerized backend services, database migrations, and automated deployment pipelines.',
-    specs: 'BACKEND APIS · CONTAINERS · CI/CD AUTOMATION · CLOUD DEPLOYMENT',
+      'Custom Android and iOS apps, responsive conversion-focused websites, web applications, and scalable SaaS platforms built around real customer workflows.',
+    specs: 'MOBILE APPS · WEBSITES · WEB APPS · SAAS · UI/UX DESIGN',
     still: etaleMedia.projRuntime,
-    client: 'Cloud Pipeline',
-    year: 'ConqDev Build',
-    role: 'Backend Engineering & DevOps Architecture',
+    client: 'Product Capability',
+    year: 'Solution Scope',
+    role: 'Full-Stack Digital Product Development',
     architecture:
-      'Problem: Inconsistent hosting environments and manual deployment steps slow down releases and introduce configuration errors. Solution: Engineered a containerized API architecture with reproducible local-to-cloud parity, automated migration checks, and structured logging.',
+      'Challenge: Off-the-shelf software rarely matches unique customer journeys or recurring-revenue business models. Approach: Design clear UI/UX flows backed by React, TypeScript, Node.js, Firebase, and cloud-ready deployment.',
     outcome:
-      'Key Features: Containerized application services, automated build and test workflows, versioned schema migrations, health-check endpoints, and repeatable cloud deployment.',
-    stack: ['Backend API', 'Docker', 'Cloud Infrastructure', 'CI/CD', 'Observability'],
+      'Portfolio Note: Verified product case studies and live links will be published once approved for public display.',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Firebase'],
   },
   {
     id: '60',
     figure: '03',
-    unit: 'AI SOLUTIONS',
-    title: 'Intelligent Intake & Workflow Assistant.',
+    unit: 'ENTERPRISE SOFTWARE',
+    title: 'ERP, CRM & Workflow Automation.',
     caption:
-      'Created to automate repetitive document parsing and triage by connecting language-model extraction with deterministic validation rules and webhook integrations.',
-    specs: 'AI INTEGRATION · STRUCTURED EXTRACTION · WEBHOOKS · AUTOMATION',
+      'Centralized business management platforms, custom CRM systems, API integrations, and automated operational workflows designed to remove manual bottlenecks.',
+    specs: 'ERP SYSTEMS · CUSTOM CRM · INTEGRATIONS · WORKFLOW AUTOMATION',
     still: etaleMedia.projSystem,
-    client: 'AI Workflow',
-    year: 'ConqDev Build',
-    role: 'AI Integration & System Engineering',
+    client: 'Enterprise Capability',
+    year: 'Solution Scope',
+    role: 'Enterprise Systems & Integration Engineering',
     architecture:
-      'Problem: Unstructured requests and manual document entry consume engineering and operations time. Solution: Built an AI-assisted processing pipeline that parses incoming inputs into schema-validated records before routing them to existing backend systems.',
+      'Challenge: Operational records trapped across spreadsheets and isolated tools slow decision-making and introduce errors. Approach: Engineer tailored ERP/CRM modules connected cleanly via REST APIs and automated background processes.',
     outcome:
-      'Key Features: Structured JSON extraction, schema validation and fallback handling, human-in-the-loop review queue, background task processing, and webhook integrations.',
-    stack: ['LLM APIs', 'Background Workers', 'Schema Validation', 'Webhooks', 'Automation'],
+      'Portfolio Note: Client stories and project metrics are published only when verified and approved.',
+    stack: ['Firebase Firestore', 'REST APIs', 'Google Cloud', 'Vercel', 'Automation'],
   },
 ];
 
-// Smooth S-curve with steady non-zero slope so scrolling never stalls at edges or shoots past in middle
 function IO(t: number): number {
   const c = Math.max(0, Math.min(1, t));
   const cubic = c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
@@ -173,10 +172,9 @@ export function NumbersSection({
     >
       <div className="track">
         <div className="stick flex flex-col justify-center py-20 md:py-0">
-          {/* Chapter Index Header + Quick Case Selector */}
           <div className="mx-auto flex w-full max-w-[1320px] flex-wrap items-center justify-between gap-4 px-6 md:absolute md:top-[calc(var(--nav)+2.5svh)] md:left-0 md:right-0 md:px-12 z-20">
             <span className="cap font-mono-spec text-[11px] font-medium text-[#7dd3fc]">
-              03 · Technical Builds &amp; Solutions
+              03 · Our Work &amp; Solution Blueprints
             </span>
 
             <div className="hidden md:flex items-center gap-2">
@@ -197,7 +195,6 @@ export function NumbersSection({
             </div>
           </div>
 
-          {/* Horizontal Panned Plates Rail (stacks cleanly on mobile) */}
           <div
             ref={railRef}
             className="numbers-rail flex-col md:flex-row md:w-max px-6 md:pl-[6vw] md:pr-[10vw] gap-16 md:gap-[8vw] mt-8 md:mt-0"
@@ -210,7 +207,6 @@ export function NumbersSection({
                   key={plate.id}
                   className="grid w-full md:w-[86vw] max-w-[1160px] shrink-0 grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12 md:pt-12"
                 >
-                  {/* Visual Plate with Counter-Shifted Inner Still + Viewport-Triggered Canvas Motion */}
                   <div className="lg:col-span-7 relative aspect-[4/3] w-full overflow-hidden bg-[#080d12] border border-white/10">
                     <div
                       ref={(el) => {
@@ -235,7 +231,6 @@ export function NumbersSection({
                     </div>
                   </div>
 
-                  {/* Typographic Case Study Plate */}
                   <div className="lg:col-span-5 space-y-4 md:space-y-5">
                     <div className="flex items-baseline gap-4">
                       <span className="font-serif-display font-semibold text-[clamp(3.75rem,7.5vw,7rem)] leading-none tracking-tight text-[var(--light)]">
@@ -264,7 +259,7 @@ export function NumbersSection({
                         onClick={() => onSelectProject(plate)}
                         className="cap font-mono-spec text-[11px] px-5 py-2.5 border border-white/35 text-white hover:border-white hover:bg-white hover:text-[#0b1118] transition-colors cursor-pointer"
                       >
-                        Inspect Architecture
+                        Inspect Scope
                       </button>
                     </div>
                   </div>

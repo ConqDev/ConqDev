@@ -31,7 +31,6 @@ export default function App() {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const lastToneRef = useRef<'ink' | 'light'>('ink');
 
-  // Initialize Lenis smooth scroll + GSAP ScrollTrigger + Veil + Nav Ink Switching
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     gsap.config({ force3D: true });
@@ -54,7 +53,6 @@ export default function App() {
       );
       if (sheets.length === 0) return;
 
-      // 1. Determine which sheet sits beneath the fixed 64px nav bar
       const probeY = 32;
       let activeTone: 'ink' | 'light' = 'ink';
       for (let i = sheets.length - 1; i >= 0; i--) {
@@ -69,7 +67,6 @@ export default function App() {
         setNavTone(activeTone);
       }
 
-      // 2. Drive the dimming Veil between section i and incoming section i + 1
       if (veil) {
         let targetZ = 1;
         let targetOpacity = 0;
@@ -120,7 +117,6 @@ export default function App() {
     };
   }, []);
 
-  // Pause Lenis scroll whenever any drawer is open
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
@@ -131,7 +127,6 @@ export default function App() {
     }
   }, [drawerOpen, selectedProject, footerModalOpen]);
 
-  // IntersectionObserver for .rv reveal blocks (translateY 20px -> 0, opacity 0 -> 1)
   useEffect(() => {
     const elements = Array.from(document.querySelectorAll<HTMLElement>('.rv'));
     if (elements.length === 0) return;
@@ -193,10 +188,8 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[var(--g-hero)]">
-      {/* Global SVG #ripple filter */}
       <RippleFilter />
 
-      {/* Fixed Navigation (z-40) */}
       <Navbar
         tone={navTone}
         onNavigate={handleNavigate}
@@ -206,7 +199,6 @@ export default function App() {
         }}
       />
 
-      {/* Fixed 100vh Dimming Veil between sticky sheets i and i+1 */}
       <div
         ref={veilRef}
         aria-hidden="true"
@@ -214,7 +206,6 @@ export default function App() {
         style={{ zIndex: 1, opacity: 0 }}
       />
 
-      {/* Sticky Sheet Stack (z-index increments by 2: 2, 4, 6, 8, 10, 12, 14) */}
       <main ref={stageRef} className="sheet-stage">
         <HeroSection
           zIndex={2}
@@ -222,7 +213,7 @@ export default function App() {
             setInquiryTopic(null);
             setDrawerOpen(true);
           }}
-          onExploreWork={() => handleNavigate('work')}
+          onExploreServices={() => handleNavigate('capabilities')}
         />
         <ReflectionSection zIndex={4} />
         <HullSection zIndex={6} />
@@ -249,7 +240,6 @@ export default function App() {
         />
       </main>
 
-      {/* Site Footer */}
       <SiteFooter
         onNavigate={handleNavigate}
         onOpenInquiry={() => {
@@ -259,14 +249,12 @@ export default function App() {
         onModalOpenChange={setFooterModalOpen}
       />
 
-      {/* Case Study Architecture Inspector Drawer */}
       <CaseStudyDrawer
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
         onEnquireProject={handleEnquireFromCaseStudy}
       />
 
-      {/* Commission & Project Inquiry Drawer */}
       <SeaTrialDrawer
         open={drawerOpen}
         initialTopic={inquiryTopic}

@@ -118,15 +118,15 @@ export function HullSection({ zIndex }: HullSectionProps) {
           <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-2 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="cap font-mono-spec text-[11px] font-medium text-[#0284c7]">
-                02 · System Architecture
+                02 · Technology Stack &amp; Approach
               </p>
               <h2 className="mt-1.5 font-serif-display text-[clamp(1.85rem,3.3vw,3rem)] font-semibold leading-[1.08] tracking-tight">
-                Technology chosen for the problem.
+                More Than Development. A Partner in Growth.
               </h2>
             </div>
             <div className="text-left md:text-right font-mono-spec text-[11px] text-[var(--ink-muted)]">
-              <div className="cap">ARCHITECTURE FIRST</div>
-              <div className="mt-0.5">PRACTICAL · SCALABLE · MAINTAINABLE</div>
+              <div className="cap">BUSINESS-FIRST ARCHITECTURE</div>
+              <div className="mt-0.5">TRANSPARENT · SCALABLE · OUTCOME-FOCUSED</div>
             </div>
           </div>
 
@@ -134,9 +134,8 @@ export function HullSection({ zIndex }: HullSectionProps) {
           <div className="mx-auto my-4 flex w-full max-w-[1320px] flex-col items-center justify-center">
             <div
               className="hull-stage shadow-2xl"
-              aria-label="ConqDev studio display and compute rack sliced into 72 vertical reflection bands"
+              aria-label="ConqDev architecture hardware sliced into 72 vertical reflection bands"
             >
-              {/* Upper Horizon Row (0% -> 61%) */}
               <div className="hull-row top-row">
                 {Array.from({ length: SLICE_COUNT }).map((_, i) => {
                   const leftPct = i * sliceWidthPct;
@@ -160,14 +159,12 @@ export function HullSection({ zIndex }: HullSectionProps) {
                 })}
               </div>
 
-              {/* Subtle Horizon Hairline Indicator */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute left-0 right-0 z-10 h-px bg-[var(--ink)]/20"
                 style={{ top: '61%' }}
               />
 
-              {/* Lower Reflection Row (61% -> 100%) with SVG #ripple + rAF breathe */}
               <div className="hull-row water-row">
                 {Array.from({ length: SLICE_COUNT }).map((_, i) => {
                   const leftPct = i * sliceWidthPct;
@@ -193,38 +190,38 @@ export function HullSection({ zIndex }: HullSectionProps) {
             </div>
           </div>
 
-          {/* Bottom Architecture Layers Ledger */}
+          {/* Bottom Technology Stack Ledger */}
           <div className="mx-auto grid w-full max-w-[1320px] grid-cols-2 gap-5 border-t border-[var(--ink)]/20 pt-4 md:grid-cols-4">
             <div>
               <div className="cap font-mono-spec text-[10px] text-[var(--ink-muted)]">
-                Application Layer
+                Frontend
               </div>
-              <div className="mt-1 font-mono-spec text-sm md:text-base font-medium">
-                WEB &amp; CUSTOM SOFTWARE
-              </div>
-            </div>
-            <div>
-              <div className="cap font-mono-spec text-[10px] text-[var(--ink-muted)]">
-                Backend &amp; Data
-              </div>
-              <div className="mt-1 font-mono-spec text-sm md:text-base font-medium">
-                APIS · AUTH · DATABASES
+              <div className="mt-1 font-mono-spec text-xs md:text-sm font-medium">
+                React · TypeScript · Tailwind CSS
               </div>
             </div>
             <div>
               <div className="cap font-mono-spec text-[10px] text-[var(--ink-muted)]">
-                Cloud &amp; Delivery
+                Backend &amp; Database
               </div>
-              <div className="mt-1 font-mono-spec text-sm md:text-base font-medium">
-                CONTAINERS · CI/CD · DEVOPS
+              <div className="mt-1 font-mono-spec text-xs md:text-sm font-medium">
+                Node.js · Firebase · Firestore · REST
               </div>
             </div>
             <div>
               <div className="cap font-mono-spec text-[10px] text-[var(--ink-muted)]">
-                Intelligence
+                Cloud &amp; Hosting
               </div>
-              <div className="mt-1 font-mono-spec text-sm md:text-base font-medium">
-                AI WORKFLOWS &amp; AUTOMATION
+              <div className="mt-1 font-mono-spec text-xs md:text-sm font-medium">
+                Firebase · Google Cloud · Vercel
+              </div>
+            </div>
+            <div>
+              <div className="cap font-mono-spec text-[10px] text-[var(--ink-muted)]">
+                AI &amp; Automation
+              </div>
+              <div className="mt-1 font-mono-spec text-xs md:text-sm font-medium">
+                AI Integrations · APIs · Workflows
               </div>
             </div>
           </div>

@@ -9,22 +9,22 @@ gsap.registerPlugin(ScrollTrigger);
 interface HeroSectionProps {
   zIndex: number;
   onStartProject: () => void;
-  onExploreWork: () => void;
+  onExploreServices: () => void;
 }
 
 const SLICE_COUNT = 48;
 
-const HERO_METRICS = [
-  { value: 'Architecture', label: 'Clean, Scalable System Design' },
-  { value: 'Web & Backend', label: 'Custom Apps, APIs & Databases' },
-  { value: 'Cloud & DevOps', label: 'Containers, CI/CD & Automation' },
-  { value: 'AI Solutions', label: 'Intelligent Workflow Integration' },
+const HERO_PILLARS = [
+  { value: 'Business Growth', label: 'Lead Gen & Sales Pipelines' },
+  { value: 'Intelligent Tech', label: 'AI, Web, Mobile & SaaS' },
+  { value: 'Automation', label: 'Workflows & CRM Integration' },
+  { value: 'Enterprise', label: 'ERP, CRM & Custom Software' },
 ];
 
 export function HeroSection({
   zIndex,
   onStartProject,
-  onExploreWork,
+  onExploreServices,
 }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const wordmarkRef = useRef<HTMLHeadingElement | null>(null);
@@ -81,7 +81,6 @@ export function HeroSection({
         );
       }
 
-      // Scroll-triggered stage Y-axis parallax & 16px glass slice blur transition
       if (stage) {
         gsap.fromTo(
           stage,
@@ -220,34 +219,33 @@ export function HeroSection({
       {/* Upper Elevated Editorial Header Band */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 flex-col justify-between px-6 pt-[calc(var(--nav)+2.5svh)] pb-6 md:px-12 md:pb-8">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          {/* Elevated ConqDev Brand Authority */}
           <div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono-spec text-[11px] font-medium">
               <span className="cap text-[#0284c7]">
-                00 · Independent Software Engineering Duo
+                00 · AI Business Growth &amp; Technology Agency
               </span>
               <span aria-hidden="true" className="text-slate-300">
                 ·
               </span>
               <span className="cap text-[var(--ink-muted)]">
-                Engineering ideas into reality.
+                Build Smarter. Automate Faster. Grow Bigger.
               </span>
             </div>
 
             <h1
               ref={wordmarkRef}
-              className="hero-wordmark mt-2.5 font-serif-display font-semibold text-[var(--ink)]"
+              className="hero-wordmark mt-2.5 font-serif-display font-semibold text-[var(--ink)] text-balance max-w-2xl"
+              style={{ fontSize: 'clamp(2.35rem, 4.4vw, 3.85rem)', lineHeight: 1.03 }}
             >
-              ConqDev
+              Turn Business Opportunities Into Predictable Growth.
             </h1>
           </div>
 
-          {/* Concise Thesis & Decisive Primary CTA */}
           <div className="max-w-xl lg:pb-1">
             <p className="font-sans-body text-[15px] md:text-[16px] leading-[1.6] text-[var(--ink-muted)] text-balance">
-              We build custom software applications, modern web platforms,
-              reliable backend systems, cloud solutions, and intelligent
-              software tailored to real-world problems.
+              ConqDev combines AI-powered growth strategies, intelligent
+              automation, and custom software development to help businesses
+              acquire customers, streamline operations, and scale.
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-6">
@@ -261,10 +259,10 @@ export function HeroSection({
 
               <button
                 type="button"
-                onClick={onExploreWork}
+                onClick={onExploreServices}
                 className="cap inline-flex items-center gap-2 border-b border-[#0b121c]/30 pb-1 font-mono-spec text-[11px] font-medium text-[var(--ink)] hover:border-[#0284c7] hover:text-[#0284c7] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-1 focus-visible:outline-[#0284c7]"
               >
-                <span>Explore Builds</span>
+                <span>Explore Our Services</span>
                 <ArrowDownRight size={14} aria-hidden="true" />
               </button>
             </div>
@@ -276,27 +274,24 @@ export function HeroSection({
           <div
             ref={stageRef}
             className="hero-stage border border-[#0b121c]/12 bg-[#dbe3ec]"
-            aria-label="ConqDev Nordic workstation and spatial wireframe enclosure reflected in black studio glass"
+            aria-label="ConqDev Nordic workstation and spatial wireframe enclosure reflected in studio glass"
           >
-            {/* Upper Architectural Plane (0% -> 67%): Sharp workstation display & compute with subtle Y parallax */}
             <div className="hero-row top-row">
               <img
                 ref={topImgRef}
                 src={etaleMedia.hero}
-                alt="ConqDev minimalist brushed-aluminum workstation running spatial wireframe and code architecture"
+                alt="ConqDev minimalist workstation displaying connected system architecture"
                 referrerPolicy="no-referrer"
                 className="absolute top-0 left-0 w-full h-[calc(100%/0.67)] max-w-none object-cover object-[center_60%] will-change-transform"
               />
             </div>
 
-            {/* Subtle Glass Horizon Hairline */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute left-0 right-0 z-10 h-px bg-white/30"
               style={{ top: '67%' }}
             />
 
-            {/* Lower Glass Reflection Plane (67% -> 100%): 48 sliced reflection strips + SVG #ripple + 16px scroll blur */}
             <div className="hero-row glass-row" aria-hidden="true">
               <div ref={glassWrapRef} className="hero-glass-slices">
                 {Array.from({ length: SLICE_COUNT }).map((_, i) => {
@@ -333,16 +328,16 @@ export function HeroSection({
           </div>
 
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 font-mono-spec text-[10px] tracking-[0.16em] text-[var(--ink-muted)] uppercase">
-            <span>Fig. 00 · Practical Software Studio</span>
-            <span>Software · Web · Backend · Cloud · AI</span>
+            <span>Fig. 00 · ConqDev</span>
+            <span>AI Growth · Automation · Software Engineering</span>
           </div>
         </div>
 
-        {/* Bottom 4-Column Architectural Proof Ledger (mirrors Page 3 baseline) */}
+        {/* Bottom 4-Column Architectural Proof Ledger */}
         <div className="grid grid-cols-2 gap-5 border-t border-[#0b121c]/15 pt-4 md:grid-cols-4">
-          {HERO_METRICS.map((item) => (
+          {HERO_PILLARS.map((item) => (
             <div key={item.label}>
-              <div className="font-serif-display text-2xl md:text-3xl font-semibold tracking-tight text-[var(--ink)] tabular-nums">
+              <div className="font-serif-display text-xl md:text-2xl font-semibold tracking-tight text-[var(--ink)]">
                 {item.value}
               </div>
               <div className="cap mt-1 font-mono-spec text-[10px] text-[var(--ink-muted)]">

@@ -58,7 +58,7 @@ export function ReflectionSection({ zIndex }: ReflectionSectionProps) {
   return (
     <section
       ref={sectionRef}
-      id="reflection"
+      id="about"
       data-sheet="1"
       data-tone="ink"
       className="reflect text-[var(--ink)]"
@@ -66,26 +66,46 @@ export function ReflectionSection({ zIndex }: ReflectionSectionProps) {
     >
       <div className="strip px-6 py-8 md:px-12">
         <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          {/* Left editorial column */}
+          {/* Left editorial column: About ConqDev */}
           <div className="lg:col-span-4 space-y-4">
             <p className="cap font-mono-spec text-[11px] font-medium text-[#0284c7]">
-              01 · Engineering Philosophy
+              01 · About ConqDev
             </p>
-            <h2 className="font-serif-display text-[clamp(1.95rem,3.2vw,2.9rem)] font-semibold leading-[1.1] tracking-tight text-balance">
-              Practical software built to last.
+            <h2 className="font-serif-display text-[clamp(1.9rem,3.1vw,2.75rem)] font-semibold leading-[1.1] tracking-tight text-balance">
+              Engineering Ideas Into Reality.
             </h2>
-            <p className="font-sans-body text-[15px] leading-[1.68] text-[var(--ink-muted)] max-w-sm">
-              We focus on clean and maintainable code, practical problem-solving,
-              and thoughtful software architecture—building dependable products
-              designed for long-term clarity rather than unnecessary complexity.
+            <p className="font-sans-body text-[14.5px] leading-[1.68] text-[var(--ink-muted)] max-w-sm">
+              At ConqDev, we believe technology should solve real business
+              problems. We work at the intersection of business growth, AI, and
+              software engineering to create solutions that help companies
+              operate smarter and grow faster.
             </p>
+            <p className="font-sans-body text-[13.5px] leading-[1.65] text-[var(--ink-muted)] max-w-sm">
+              From customer acquisition systems to custom digital platforms, we
+              focus on building practical, scalable solutions around business
+              needs—serving startups, SMBs, B2B teams, and growing enterprises.
+            </p>
+            <div className="border-t border-slate-300 pt-3 grid grid-cols-2 gap-3 text-xs text-[var(--ink-muted)]">
+              <div>
+                <div className="cap font-mono-spec text-[10px] text-[#0284c7]">Mission</div>
+                <p className="mt-1 leading-relaxed">
+                  Replace manual bottlenecks with practical AI and software.
+                </p>
+              </div>
+              <div>
+                <div className="cap font-mono-spec text-[10px] text-[#0284c7]">Vision</div>
+                <p className="mt-1 leading-relaxed">
+                  Be a dependable long-term growth and technology partner.
+                </p>
+              </div>
+            </div>
           </div>
 
           {/* Central 72-band sliced strip art */}
           <div className="lg:col-span-4 flex justify-center">
             <div
               className="strip-bands"
-              aria-label="Anodized compute monolith reflection fractured into 72 horizontal bands"
+              aria-label="Architectural monolith reflection fractured into 72 horizontal bands"
             >
               {Array.from({ length: BAND_COUNT }).map((_, i) => {
                 const topPct = (i / BAND_COUNT) * 100;
@@ -111,37 +131,43 @@ export function ReflectionSection({ zIndex }: ReflectionSectionProps) {
             </div>
           </div>
 
-          {/* Right engineering principles */}
+          {/* Right column: Core Value Proposition */}
           <div className="lg:col-span-4 lg:pl-6 space-y-5">
+            <p className="cap font-mono-spec text-[10px] text-[var(--ink-muted)]">
+              Technology That Moves Your Business Forward
+            </p>
             <div className="border-t border-slate-300 pt-4">
-              <div className="cap font-mono-spec text-[10px] text-[var(--ink-muted)]">
-                Code Quality
+              <div className="cap font-mono-spec text-[10px] text-[#0284c7]">
+                01 · Core Capability
               </div>
-              <div className="mt-1.5 font-serif-display text-2xl font-semibold">
-                Clean &amp; maintainable code
+              <div className="mt-1 font-serif-display text-2xl font-semibold">
+                Business Growth
               </div>
               <p className="mt-1 font-sans-body text-xs text-[var(--ink-muted)]">
-                Readable modules, clear boundaries, and long-term maintainability.
+                Customer acquisition, lead generation, and predictable sales pipelines.
               </p>
             </div>
             <div className="border-t border-slate-300 pt-4">
-              <div className="cap font-mono-spec text-[10px] text-[var(--ink-muted)]">
-                Engineering Standards
+              <div className="cap font-mono-spec text-[10px] text-[#0284c7]">
+                02 · Core Capability
               </div>
-              <div className="mt-1.5 font-serif-display text-2xl font-semibold">
-                Reliability &amp; security
+              <div className="mt-1 font-serif-display text-2xl font-semibold">
+                Intelligent Technology
               </div>
               <p className="mt-1 font-sans-body text-xs text-[var(--ink-muted)]">
-                Thoughtful validation, secure authentication, and dependable APIs.
+                AI-powered systems, custom software, and digital products.
               </p>
             </div>
             <div className="border-t border-slate-300 pt-4">
-              <div className="cap font-mono-spec text-[10px] text-[var(--ink-muted)]">
-                Growth Readiness
+              <div className="cap font-mono-spec text-[10px] text-[#0284c7]">
+                03 · Core Capability
               </div>
-              <div className="mt-1.5 font-serif-display text-2xl font-semibold">
-                Scalability &amp; performance
+              <div className="mt-1 font-serif-display text-2xl font-semibold">
+                Business Automation
               </div>
+              <p className="mt-1 font-sans-body text-xs text-[var(--ink-muted)]">
+                Streamlined workflows, integrated platforms, and operational efficiency.
+              </p>
             </div>
           </div>
         </div>

@@ -68,14 +68,13 @@ export function CaseStudyDrawer({
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close case study drawer"
+              aria-label="Close drawer"
               className="p-2 text-white/70 hover:text-white transition-colors cursor-pointer"
             >
               <X size={20} />
             </button>
           </div>
 
-          {/* Preview Still */}
           <div className="mt-6 aspect-[4/3] w-full overflow-hidden border border-white/15">
             <img
               src={project.still}
@@ -85,11 +84,10 @@ export function CaseStudyDrawer({
             />
           </div>
 
-          {/* Focus Area & Delivery Scope */}
           <div className="mt-6 grid grid-cols-2 gap-4 border-y border-white/15 py-4">
             <div>
               <div className="cap font-mono-spec text-[10px] text-white/55">
-                Build Index
+                Capability Index
               </div>
               <div className="mt-1 font-serif-display font-semibold text-2xl text-white">
                 {project.figure}{' '}
@@ -100,7 +98,7 @@ export function CaseStudyDrawer({
             </div>
             <div>
               <div className="cap font-mono-spec text-[10px] text-white/55">
-                Engineering Scope
+                Scope
               </div>
               <div className="mt-1.5 font-sans-body text-sm text-white/90">
                 {project.role}
@@ -108,11 +106,10 @@ export function CaseStudyDrawer({
             </div>
           </div>
 
-          {/* Technical Breakdown */}
           <div className="mt-6 space-y-5">
             <div>
               <h3 className="cap font-mono-spec text-[10px] text-white/55">
-                Problem &amp; Solution
+                Challenge &amp; Approach
               </h3>
               <p className="mt-2 font-sans-body text-sm leading-[1.7] text-white/85">
                 {project.architecture}
@@ -121,7 +118,7 @@ export function CaseStudyDrawer({
 
             <div>
               <h3 className="cap font-mono-spec text-[10px] text-white/55">
-                Important Features
+                Verification Notice
               </h3>
               <p className="mt-2 font-sans-body text-sm leading-[1.7] text-white/85">
                 {project.outcome}
@@ -154,7 +151,7 @@ export function CaseStudyDrawer({
             onClick={() => onEnquireProject(project.title)}
             className="cap inline-flex items-center gap-2 font-mono-spec text-[11px] px-5 py-3 bg-[#f4f7fa] text-[#0b1118] hover:bg-white transition-colors cursor-pointer"
           >
-            <span>Discuss a Similar Project</span>
+            <span>Discuss Your Project</span>
             <ArrowUpRight size={14} />
           </button>
           <button
